@@ -17,3 +17,44 @@ CREATE TABLE users (
 
 INSERT INTO roles (role_name)
 VALUES ('Member'), ('Librarian');
+
+CREATE TABLE books (
+    book_id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(150) NOT NULL,
+    author VARCHAR(100) NOT NULL,
+    ISBN VARCHAR(20),
+    publication_year SMALLINT
+);
+
+CREATE TABLE reservations (
+    reservation_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    book_id INT NOT NULL,
+    reservation_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(20) NOT NULL DEFAULT 'active',
+
+    CONSTRAINT fk_reservations_users
+        FOREIGN KEY (user_id)
+        REFERENCES users(user_id),
+
+    CONSTRAINT fk_reservations_books
+        FOREIGN KEY (book_id)
+        REFERENCES books(book_id)
+);
+
+CREATE TABLE loans (
+    loan_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    book_id INT NOT NULL,
+    loan_date DATE NOT NULL,
+    due_date DATE NOT NULL,
+    return_date DATE,
+
+    CONSTRAINT fk_loans_users
+        FOREIGN KEY (user_id)
+        REFERENCES users(user_id),
+
+    CONSTRAINT fk_loans_books
+        FOREIGN KEY (book_id)
+        REFERENCES books(book_id)
+);
