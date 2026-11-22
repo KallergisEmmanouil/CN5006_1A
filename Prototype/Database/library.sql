@@ -22,7 +22,6 @@ CREATE TABLE books (
     book_id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(150) NOT NULL,
     author VARCHAR(100) NOT NULL,
-    ISBN VARCHAR(20),
     publication_year SMALLINT
 );
 
@@ -58,3 +57,10 @@ CREATE TABLE loans (
         FOREIGN KEY (book_id)
         REFERENCES books(book_id)
 );
+
+INSERT INTO books (title, author, publication_year)
+VALUES
+('Red Rising', 'Pierce Brown', 2014),
+('Red Rising', 'Pierce Brown', 2014),
+('Project Hail Mary', 'Andy Weir', 2021),
+('Metro 2033', 'Dmitry Glukhovsky', 2002);
