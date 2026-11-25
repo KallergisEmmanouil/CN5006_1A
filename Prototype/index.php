@@ -39,20 +39,18 @@
                     <img src="Images/Library1.jpg" alt="Bookworm Library reading area">
                 </div>
 
-                <div class="text-grid">
-                    <div class="text-container">
-                        <p>
-                            Discover your next favourite book at Bookworm Library!
-                            Explore our collection, reserve books and become part of
-                            our reading community.
-                        </p>
-                        <br>
-                        <p>
-                            Our library provides a welcoming space for readers of all
-                            ages! We offer a diverse collection of books and resources
-                            to support learning, creativity and community engagement.
-                        </p>
-                    </div>
+                <div class="text-container">
+                    <p>
+                        Discover your next favourite book at Bookworm Library!
+                        Explore our collection, reserve books and become part of
+                        our reading community.
+                    </p>
+                    <br>
+                    <p>
+                        Our library provides a welcoming space for readers of all
+                        ages! We offer a diverse collection of books and resources
+                        to support learning, creativity and community engagement.
+                    </p>
                 </div>
 
             </div>
@@ -63,19 +61,17 @@
 
             <div class="content-row">
 
-                <div class="text-grid">
-                    <div class="text-container">
-                        <p>
-                            Bookworm Library was founded by our town on February 7th of 2007 and has been
-                            a pillar of the local community for almost 20 years.
-                            Celebrate with us on our anniversary event taking place in our library on the 7th of February 2027!
-                        </p>
-                        <br>
-                        <p>
-                            There are over 10 different book clubs in our library dedicated to different genres,
-                            all of them would be delighted to have you!
-                        </p>
-                    </div>
+                <div class="text-container">
+                    <p>
+                        Bookworm Library was founded by our town on February 7th of 2007 and has been
+                        a pillar of the local community for almost 20 years.
+                        Celebrate with us on our anniversary event taking place in our library on the 7th of February 2027!
+                    </p>
+                    <br>
+                    <p>
+                        There are over 10 different book clubs in our library dedicated to different genres,
+                        all of them would be delighted to have you!
+                    </p>
                 </div>
 
                 <div class="right-image">
