@@ -22,7 +22,7 @@
                 <li><a href="#">About</a></li>
                 <li><a href="#">Contact Us</a></li>
                 <li><a href="#">Login</a></li>
-                <li><a href="#">Register</a></li>
+                <li><a href="register.php">Register</a></li>
             </ul>
         </nav>
 
@@ -62,9 +62,10 @@
 
                 <div class="text-container">
                     <p>
-                        Bookworm Library was founded by our town on February 7th of 2007 and has been
-                        a pillar of the local community for almost 20 years.
-                        Celebrate with us our anniversary event taking place in Bookworm Library on the 7th of February 2027!
+                        Bookworm Library was founded by our town on February
+                        7th of 2007 and has been a pillar of the local community
+                        for almost 20 years. Celebrate with us our anniversary
+                        event taking place in Bookworm Library on the 7th of February 2027!
                     </p>
                     <br>
                     <p>
