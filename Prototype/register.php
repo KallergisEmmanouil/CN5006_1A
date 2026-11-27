@@ -92,19 +92,19 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <form id="registerForm" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
 
-    Username: <input type = "text" name = "username" value = "<?php echo $username;?>">
+    Username: <input type="text" id="username" name="username" value="<?php echo $username;?>">
     <span class="error">* <?php echo $usernameErr;?></span>
     <br><br>
     
-    E-mail: <input type = "text" name = "email" value = "<?php echo $email;?>">
+    E-mail: <input type="text" id="email" name="email" value="<?php echo $email;?>">
     <span class="error">* <?php echo $emailErr;?></span>
     <br><br>
 
-    Password: <input type = "password" name = "password">
+    Password: <input type="password" id="password" name="password">
     <span class="error">* <?php echo $passErr;?></span>
     <br><br>
     
-    Role: <select name="role">
+    Role: <select id="role" name="role">
     <option value="" <?php if($role == "") echo "selected"; ?>>Select a role</option>
     <option value="Member" <?php if($role == "Member") echo "selected"; ?>>Member</option>
     <option value="Librarian" <?php if($role == "Librarian") echo "selected"; ?>>Librarian</option>
@@ -113,7 +113,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     <span class="error">* <?php echo $roleErr;?></span>
     <br><br>
 
-    Special Code: <input type="password" name="specialCode">
+    Special Code: <input type="password" id="specialCode" name="specialCode">
     <span class="error">* <?php echo $specialCodeErr;?></span>
     <br><br>
 
