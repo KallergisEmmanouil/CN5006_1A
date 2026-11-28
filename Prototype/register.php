@@ -86,6 +86,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - Bookworm Library</title>
+    <link rel="icon" type="image/png" href="Images/BookwormLibrary.png">
 </head>
 
 <body>
@@ -93,14 +94,17 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
 <form id="registerForm" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
 
     Username: <input type="text" id="username" name="username" value="<?php echo $username;?>">
+    <span class="error" id="usernameError"></span>
     <span class="error">* <?php echo $usernameErr;?></span>
     <br><br>
     
-    E-mail: <input type="text" id="email" name="email" value="<?php echo $email;?>">
+    Email: <input type="text" id="email" name="email" value="<?php echo $email;?>">
+    <span class="error" id="emailError"></span>
     <span class="error">* <?php echo $emailErr;?></span>
     <br><br>
 
     Password: <input type="password" id="password" name="password">
+    <span class="error" id="passwordError"></span>
     <span class="error">* <?php echo $passErr;?></span>
     <br><br>
     
@@ -109,11 +113,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     <option value="Member" <?php if($role == "Member") echo "selected"; ?>>Member</option>
     <option value="Librarian" <?php if($role == "Librarian") echo "selected"; ?>>Librarian</option>
     </select>
-    
+
+    <span class="error" id="roleError"></span>
     <span class="error">* <?php echo $roleErr;?></span>
     <br><br>
 
     Special Code: <input type="password" id="specialCode" name="specialCode">
+    <span class="error" id="specialCodeError"></span>
     <span class="error">* <?php echo $specialCodeErr;?></span>
     <br><br>
 
