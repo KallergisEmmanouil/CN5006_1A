@@ -42,7 +42,7 @@ form.addEventListener("submit", function(event) {
 
     } else if(password.length < 8) {
 
-        document.getElementById("passwordError").textContent = "Password must be at least 8 characters long!";
+        document.getElementById("passwordError").textContent = "Password must be 8 or more characters!";
         isValid = false;
     }
 

@@ -87,45 +87,102 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - Bookworm Library</title>
     <link rel="icon" type="image/png" href="Images/BookwormLibrary.png">
+    <link rel="stylesheet" href="CSS/style.css">
 </head>
-
 <body>
 
-<form id="registerForm" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
+    <header class="header-content">
 
-    Username: <input type="text" id="username" name="username" value="<?php echo $username;?>">
-    <span class="error" id="usernameError"></span>
-    <span class="error">* <?php echo $usernameErr;?></span>
-    <br><br>
-    
-    Email: <input type="text" id="email" name="email" value="<?php echo $email;?>">
-    <span class="error" id="emailError"></span>
-    <span class="error">* <?php echo $emailErr;?></span>
-    <br><br>
+        <div class="container">
+            <img src="Images/BookwormLibrary.png" alt="Bookworm Library logo">
+            <h1>Bookworm Library</h1>
+        </div>
 
-    Password: <input type="password" id="password" name="password">
-    <span class="error" id="passwordError"></span>
-    <span class="error">* <?php echo $passErr;?></span>
-    <br><br>
-    
-    Role: <select id="role" name="role">
-    <option value="" <?php if($role == "") echo "selected"; ?>>Select a role</option>
-    <option value="Member" <?php if($role == "Member") echo "selected"; ?>>Member</option>
-    <option value="Librarian" <?php if($role == "Librarian") echo "selected"; ?>>Librarian</option>
-    </select>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.php">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Login</a></li>
+                <li><a href="register.php">Register</a></li>
+            </ul>
+        </nav>
 
-    <span class="error" id="roleError"></span>
-    <span class="error">* <?php echo $roleErr;?></span>
-    <br><br>
+    </header>
 
-    Special Code: <input type="password" id="specialCode" name="specialCode">
-    <span class="error" id="specialCodeError"></span>
-    <span class="error">* <?php echo $specialCodeErr;?></span>
-    <br><br>
+    <div class="form-container">
+        <form id="registerForm" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
+            <fieldset>
+            <legend>Register</legend>
 
-    <input type="submit" name = "submit" value = "Submit">
+                <div class="form-field">
+                    <label for="username">Username:</label>
 
-</form>
+                    <div class="input-error">
+                        <input type="text" id="username" name="username" value="<?php echo $username;?>">
+
+                        <span class="error">* <?php echo $usernameErr;?></span>
+                        <span class="error" id="usernameError"></span>
+                    </div>
+                </div>
+                    
+                <div class="form-field">
+                    <label for="email">Email:</label>
+
+                    <div class="input-error">
+                        <input type="text" id="email" name="email" value="<?php echo $email;?>">
+
+                        <span class="error">* <?php echo $emailErr;?></span>
+                        <span class="error" id="emailError"></span>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="password">Password:</label>
+
+                    <div class="input-error">
+                        <input type="password" id="password" name="password">
+
+                        <span class="error">* <?php echo $passErr;?></span>
+                        <span class="error" id="passwordError"></span>
+                    </div>
+                </div>
+                    
+                <div class="form-field">
+                    <label for="role">Role:</label>
+
+                    <div class="input-error">
+                        <select id="role" name="role">
+                        <option value="" <?php if($role == "") echo "selected"; ?>>Select a role</option>
+                        <option value="Member" <?php if($role == "Member") echo "selected"; ?>>Member</option>
+                        <option value="Librarian" <?php if($role == "Librarian") echo "selected"; ?>>Librarian</option>
+                        </select>
+
+                        <span class="error">* <?php echo $roleErr;?></span>
+                        <span class="error" id="roleError"></span>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label class="specialCode">Special Code:</label>
+
+                    <div class="input-error">
+                        <input type="password" id="specialCode" name="specialCode">
+
+                        <span class="error">* <?php echo $specialCodeErr;?></span>
+                        <span class="error" id="specialCodeError"></span>
+                    </div>
+                </div>
+
+                <button type="submit">Submit</button>
+
+            </fieldset>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Bookworm Library. All rights reserved.</p>
+    </footer>
 
 <script src="JS/register.js"></script>
 

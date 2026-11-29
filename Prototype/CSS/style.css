@@ -8,6 +8,9 @@ body {
   font-family: Arial, sans-serif;
   line-height: 1.6;
   background: #eee3eb;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .container {
@@ -149,6 +152,71 @@ footer {
   margin-top: 30px;
 }
 
+/* REGISTRATION FORM */
+.form-container {
+  flex: 1;
+}
+
+.form-container form {
+  text-align: left;
+}
+
+.form-container fieldset {
+  width: 500px;
+  max-width: 100%;
+  margin: 1.2em auto;
+  padding: 1em 2em;
+  border: solid 1px #b7b7b7;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.form-container legend {
+  font-size: 1.4rem;
+  padding: 0 .25em;
+  text-align: center;
+  color: #999;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 25px;
+}
+
+.input-error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#emailError,
+#passwordError {
+  white-space: nowrap;
+}
+
+.input-error input {
+  width: 50%;
+}
+
+.input-error select {
+  width: 25%;
+}
+
+.form-container button {
+  background: #2563eb;
+  color: white;
+  padding: 10px 20px;
+  margin-top: 10px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.error {
+  color: red;
+}
 
 /* RESPONSIVNESS */
 @media (max-width: 768px) {
@@ -187,5 +255,14 @@ footer {
     width: 100%;
     flex: none;
     margin: 0;
+  }
+
+  .input-error {
+    flex-wrap: wrap;
+  }
+
+  .input-error input,
+  .input-error select {
+    width: 100%;
   }
 }
