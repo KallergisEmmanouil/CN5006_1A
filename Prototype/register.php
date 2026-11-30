@@ -1,5 +1,9 @@
 <?php
 
+/* Connect with the database.php file */
+require_once __DIR__ . "/config/database.php";
+
+/* Trim and remove backslashes from input */
 function test_input($data) {
   $data = trim($data);
   $data = stripslashes($data);
@@ -7,9 +11,12 @@ function test_input($data) {
   return $data;
 }
 
-$usernameErr = $emailErr = $passErr = $roleErr = $specialCodeErr = "";
+/* Variable Initialisation */
 $username = $email = $password = $role = $specialCode = "";
+$usernameErr = $emailErr = $passErr = $roleErr = $specialCodeErr = "";
+$registrationSuccess = $registrationError = "";
 
+/* PHP Validation */
 if($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if(empty($_POST["username"])) {
@@ -77,6 +84,60 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
+/* Valid credentials check */
+if($_SERVER["REQUEST_METHOD"] == "POST" &&
+    $usernameErr == "" &&
+    $emailErr == "" &&
+    $passErr == "" &&
+    $roleErr == "" &&
+    $specialCodeErr == "") {
+
+    /* Role and role_id connection */
+    if($role == "Member") {
+        $role_id = 1;
+    } elseif ($role == "Librarian") {
+        $role_id = 2;
+    }
+
+    /* Password hashing */
+    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+    /* SQL statement preparation */
+    $stmt = $conn -> prepare(
+        "INSERT INTO users (username, email, password, role_id)
+        VALUES (?, ?, ?, ?)"
+    );
+
+    /* Input values insertion into the users table of the library database */
+    $stmt -> bind_param(
+        "sssi",
+        $username,
+        $email,
+        $hashedPassword,
+        $role_id
+    );
+
+    /* PHP tries executing the insertion */
+    try {
+
+        if($stmt -> execute()) {
+            $registrationSuccess = "Registration successful!";
+        }
+
+    /* If it fails, it checks whether the error is a generic one or due to a duplicate email */
+    } catch (mysqli_sql_exception $e) {
+
+        if($e -> getCode() == 1062) {
+            $registrationError = "This email address is already registered.";
+        } else {
+            $registrationError = "Registration failed. Please try again.";
+        }
+
+    }
+
+    $stmt -> close();
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -111,6 +172,18 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     </header>
 
     <div class="form-container">
+        <?php if($registrationSuccess != ""): ?>
+            <p class="success">
+                <?php echo $registrationSuccess; ?>
+            </p>
+        <?php endif; ?>
+
+        <?php if($registrationError != ""): ?>
+            <p class="error">
+                <?php echo $registrationError; ?>
+            </p>
+        <?php endif; ?>
+
         <form id="registerForm" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
             <fieldset>
             <legend>Register</legend>

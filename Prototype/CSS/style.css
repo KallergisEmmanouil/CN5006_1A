@@ -93,13 +93,13 @@ main section {
   gap: 30px;
 }
 
+/* IMAGES */
 .content-row img {
   width: 100%;
   height: auto;
   display: block;
 }
 
-/* IMAGES */
 .left-image,
 .right-image {
   flex: 2;
@@ -214,6 +214,10 @@ footer {
   cursor: pointer;
 }
 
+.success {
+  color: #00BF00;
+}
+
 .error {
   color: red;
 }
@@ -232,13 +236,13 @@ footer {
   }
 
   nav {
-    flex-direction: column; /* Stack logo and links vertically */
-    align-items: flex-start; /* Align stacked nav items to the left */
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .nav-links {
-    flex-direction: column; /* Stack links one per line */
-    width: 100%; /* Let links container use full available width */
+    flex-direction: column;
+    width: 100%;
   }
 
   .content-row {
