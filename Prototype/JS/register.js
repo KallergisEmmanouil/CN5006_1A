@@ -22,6 +22,9 @@ form.addEventListener("submit", function(event) {
         
         document.getElementById("usernameError").textContent = "Username is required!";
         isValid = false;
+    } else if(!/^[a-zA-Zα-ωΑ-Ωά-ώΆ-Ώ'\s-]*$/.test(username)) {
+        document.getElementById("usernameError").textContent = "Only Latin/Greek letters, spaces, hyphens and apostrophes are allowed!";
+        isValid = false;
     }
 
     if(email.trim() === "") {

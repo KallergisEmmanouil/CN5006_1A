@@ -1,13 +1,13 @@
 <?php
 
+session_start();
+
 /* Connect with the database.php file */
 require_once __DIR__ . "/config/database.php";
 
-/* Trim and remove backslashes from input */
+/* Trim input */
 function test_input($data) {
   $data = trim($data);
-  $data = stripslashes($data);
-  $data = htmlspecialchars($data);
   return $data;
 }
 
@@ -20,43 +20,43 @@ $registrationSuccess = $registrationError = "";
 if($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if(empty($_POST["username"])) {
-        $usernameErr = "Username is required";
+        $usernameErr = "Username is required!";
     } else {
 
         $username = test_input($_POST["username"]);
 
-        if(!preg_match("/^[a-zA-Z-'α-ωΑ-Ωά-ώΆ-Ώ'\s]*$/u", $username)) {
-            $usernameErr = "Only letters, hyphens and spaces are allowed";
+        if(!preg_match("/^[a-zA-Zα-ωΑ-Ωά-ώΆ-Ώ'\s-]*$/u", $username)) {
+            $usernameErr = "Only Latin/Greek letters, spaces, hyphens and apostrophes are allowed!";
         }
     }
 
     if(empty($_POST["email"])) {
-        $emailErr = "Email is required";
+        $emailErr = "Email is required!";
     } else {
 
         $email = test_input($_POST["email"]);
 
         if(!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $emailErr = "Invalid email address format";
+            $emailErr = "Please enter a valid email address!";
         }
     }
 
     if(empty($_POST["password"])) {
-        $passErr = "Password is required";
+        $passErr = "Password is required!";
     } else {
         
         $password = $_POST["password"];
 
         if(strlen($password) < 8) {
-            $passErr = "Password must be at least 8 characters";
+            $passErr = "Password must be 8 or more characters!";
         }
     }
 
     if(empty($_POST["role"])) {
-        $roleErr = "Role is required";
+        $roleErr = "Role is required!";
     } else {
 
-        $role = test_input($_POST["role"]);
+        $role = $_POST["role"];
 
         if(!in_array($role, ["Member", "Librarian"], true)) {
             $roleErr = "Invalid role";
@@ -64,7 +64,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if(empty($_POST["specialCode"])) {
-        $specialCodeErr = "Special code is required";
+        $specialCodeErr = "Special code is required!";
     } else {
 
         $specialCode = test_input($_POST["specialCode"]);
@@ -72,13 +72,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
         if($role == "Member") {
 
             if($specialCode != "MEMB2026") {
-                $specialCodeErr = "Invalid special code";
+                $specialCodeErr = "Wrong special code!";
             }
 
         } elseif($role == "Librarian") {
 
             if($specialCode != "LIBR2026") {
-                $specialCodeErr = "Invalid special code";
+                $specialCodeErr = "Wrong special code!";
             }
         }
     }
@@ -121,7 +121,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
     try {
 
         if($stmt -> execute()) {
-            $registrationSuccess = "Registration successful!";
+            $_SESSION["registrationSuccess"] = "Registration successful!";
+            header("Location: register.php");
+            exit();
         }
 
     /* If it fails, it checks whether the error is a generic one or due to a duplicate email */
@@ -138,6 +140,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
     $stmt -> close();
 }
 
+if(isset($_SESSION["registrationSuccess"])) {
+    $registrationSuccess = $_SESSION["registrationSuccess"];
+    unset($_SESSION["registrationSuccess"]);
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -152,24 +159,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
 </head>
 <body>
 
-    <header class="header-content">
-
-        <div class="container">
-            <img src="Images/BookwormLibrary.png" alt="Bookworm Library logo">
-            <h1>Bookworm Library</h1>
-        </div>
-
-        <nav>
-            <ul class="nav-links">
-                <li><a href="index.php">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact Us</a></li>
-                <li><a href="#">Login</a></li>
-                <li><a href="register.php">Register</a></li>
-            </ul>
-        </nav>
-
-    </header>
+    <?php include __DIR__ . "/Includes/header.php"; ?>
 
     <div class="form-container">
         <?php if($registrationSuccess != ""): ?>
@@ -192,7 +182,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
                     <label for="username">Username:</label>
 
                     <div class="input-error">
-                        <input type="text" id="username" name="username" value="<?php echo $username;?>">
+                        <input type="text" id="username" name="username" value="<?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8');?>">
 
                         <span class="error">* <?php echo $usernameErr;?></span>
                         <span class="error" id="usernameError"></span>
@@ -203,7 +193,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
                     <label for="email">Email:</label>
 
                     <div class="input-error">
-                        <input type="text" id="email" name="email" value="<?php echo $email;?>">
+                        <input type="text" id="email" name="email" value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8');?>">
 
                         <span class="error">* <?php echo $emailErr;?></span>
                         <span class="error" id="emailError"></span>
@@ -253,9 +243,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
         </form>
     </div>
 
-    <footer>
-        <p>&copy; 2026 Bookworm Library. All rights reserved.</p>
-    </footer>
+    <?php include __DIR__ . "/Includes/footer.php"; ?>
 
 <script src="JS/register.js"></script>
 

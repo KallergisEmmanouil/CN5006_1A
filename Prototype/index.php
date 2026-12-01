@@ -9,24 +9,7 @@
 </head>
 <body>
 
-    <header class="header-content">
-
-        <div class="container">
-            <img src="Images/BookwormLibrary.png" alt="Bookworm Library logo">
-            <h1>Bookworm Library</h1>
-        </div>
-
-        <nav>
-            <ul class="nav-links">
-                <li><a href="index.php">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact Us</a></li>
-                <li><a href="#">Login</a></li>
-                <li><a href="register.php">Register</a></li>
-            </ul>
-        </nav>
-
-    </header>
+    <?php include __DIR__ . "/Includes/header.php"; ?>
 
     <main>
 
@@ -83,9 +66,7 @@
 
     </main>
 
-    <footer>
-        <p>&copy; 2026 Bookworm Library. All rights reserved.</p>
-    </footer>
+    <?php include __DIR__ . "/Includes/footer.php"; ?>
     
 </body>
 </html>
