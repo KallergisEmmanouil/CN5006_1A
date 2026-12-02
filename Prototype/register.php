@@ -121,9 +121,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
     try {
 
         if($stmt -> execute()) {
+
             $_SESSION["registrationSuccess"] = "Registration successful!";
             header("Location: register.php");
             exit();
+            
         }
 
     /* If it fails, it checks whether the error is a generic one or due to a duplicate email */
@@ -182,9 +184,10 @@ if(isset($_SESSION["registrationSuccess"])) {
                     <label for="username">Username:</label>
 
                     <div class="input-error">
-                        <input type="text" id="username" name="username" value="<?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8');?>">
+                        <input type="text" id="username" name="username" value=
+                        "<?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>">
 
-                        <span class="error">* <?php echo $usernameErr;?></span>
+                        <span class="error">* <?php echo $usernameErr; ?></span>
                         <span class="error" id="usernameError"></span>
                     </div>
                 </div>
@@ -193,7 +196,8 @@ if(isset($_SESSION["registrationSuccess"])) {
                     <label for="email">Email:</label>
 
                     <div class="input-error">
-                        <input type="text" id="email" name="email" value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8');?>">
+                        <input type="text" id="email" name="email" value=
+                        "<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8');?>">
 
                         <span class="error">* <?php echo $emailErr;?></span>
                         <span class="error" id="emailError"></span>
