@@ -1,5 +1,6 @@
 <?php
 
+/* Creates or ressumes session */
 session_start();
 
 /* Connect with the database.php file */
@@ -92,7 +93,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
     $roleErr == "" &&
     $specialCodeErr == "") {
 
-    /* Role and role_id connection */
+    /* Role and role id connection */
     if($role == "Member") {
         $role_id = 1;
     } elseif ($role == "Librarian") {
@@ -163,89 +164,93 @@ if(isset($_SESSION["registrationSuccess"])) {
 
     <?php include __DIR__ . "/Includes/header.php"; ?>
 
-    <div class="form-container">
-        <?php if($registrationSuccess != ""): ?>
-            <p class="success">
-                <?php echo $registrationSuccess; ?>
-            </p>
-        <?php endif; ?>
+    <main>
 
-        <?php if($registrationError != ""): ?>
-            <p class="error">
-                <?php echo $registrationError; ?>
-            </p>
-        <?php endif; ?>
+        <div class="form-container">
+            <?php if($registrationSuccess != ""): ?>
+                <p class="success">
+                    <?php echo $registrationSuccess; ?>
+                </p>
+            <?php endif; ?>
 
-        <form id="registerForm" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
-            <fieldset>
-            <legend>Register</legend>
+            <?php if($registrationError != ""): ?>
+                <p class="error">
+                    <?php echo $registrationError; ?>
+                </p>
+            <?php endif; ?>
 
-                <div class="form-field">
-                    <label for="username">Username:</label>
+            <form id="registerForm" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
+                <fieldset>
+                <legend>Register</legend>
 
-                    <div class="input-error">
-                        <input type="text" id="username" name="username" value=
-                        "<?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>">
+                    <div class="form-field">
+                        <label for="username">Username:</label>
 
-                        <span class="error">* <?php echo $usernameErr; ?></span>
-                        <span class="error" id="usernameError"></span>
+                        <div class="input-error">
+                            <input type="text" id="username" name="username" value=
+                            "<?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>">
+
+                            <span class="error">* <?php echo $usernameErr; ?></span>
+                            <span class="error" id="usernameError"></span>
+                        </div>
                     </div>
-                </div>
-                    
-                <div class="form-field">
-                    <label for="email">Email:</label>
+                        
+                    <div class="form-field">
+                        <label for="email">Email:</label>
 
-                    <div class="input-error">
-                        <input type="text" id="email" name="email" value=
-                        "<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8');?>">
+                        <div class="input-error">
+                            <input type="text" id="email" name="email" value=
+                            "<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8');?>">
 
-                        <span class="error">* <?php echo $emailErr;?></span>
-                        <span class="error" id="emailError"></span>
+                            <span class="error">* <?php echo $emailErr;?></span>
+                            <span class="error" id="emailError"></span>
+                        </div>
                     </div>
-                </div>
 
-                <div class="form-field">
-                    <label for="password">Password:</label>
+                    <div class="form-field">
+                        <label for="password">Password:</label>
 
-                    <div class="input-error">
-                        <input type="password" id="password" name="password">
+                        <div class="input-error">
+                            <input type="password" id="password" name="password">
 
-                        <span class="error">* <?php echo $passErr;?></span>
-                        <span class="error" id="passwordError"></span>
+                            <span class="error">* <?php echo $passErr;?></span>
+                            <span class="error" id="passwordError"></span>
+                        </div>
                     </div>
-                </div>
-                    
-                <div class="form-field">
-                    <label for="role">Role:</label>
+                        
+                    <div class="form-field">
+                        <label for="role">Role:</label>
 
-                    <div class="input-error">
-                        <select id="role" name="role">
-                        <option value="" <?php if($role == "") echo "selected"; ?>>Select a role</option>
-                        <option value="Member" <?php if($role == "Member") echo "selected"; ?>>Member</option>
-                        <option value="Librarian" <?php if($role == "Librarian") echo "selected"; ?>>Librarian</option>
-                        </select>
+                        <div class="input-error">
+                            <select id="role" name="role">
+                            <option value="" <?php if($role == "") echo "selected"; ?>>Select a role</option>
+                            <option value="Member" <?php if($role == "Member") echo "selected"; ?>>Member</option>
+                            <option value="Librarian" <?php if($role == "Librarian") echo "selected"; ?>>Librarian</option>
+                            </select>
 
-                        <span class="error">* <?php echo $roleErr;?></span>
-                        <span class="error" id="roleError"></span>
+                            <span class="error">* <?php echo $roleErr;?></span>
+                            <span class="error" id="roleError"></span>
+                        </div>
                     </div>
-                </div>
 
-                <div class="form-field">
-                    <label class="specialCode">Special Code:</label>
+                    <div class="form-field">
+                        <label class="specialCode">Special Code:</label>
 
-                    <div class="input-error">
-                        <input type="password" id="specialCode" name="specialCode">
+                        <div class="input-error">
+                            <input type="password" id="specialCode" name="specialCode">
 
-                        <span class="error">* <?php echo $specialCodeErr;?></span>
-                        <span class="error" id="specialCodeError"></span>
+                            <span class="error">* <?php echo $specialCodeErr;?></span>
+                            <span class="error" id="specialCodeError"></span>
+                        </div>
                     </div>
-                </div>
 
-                <button type="submit">Submit</button>
+                    <button type="submit">Submit</button>
 
-            </fieldset>
-        </form>
-    </div>
+                </fieldset>
+            </form>
+        </div>
+
+    </main>
 
     <?php include __DIR__ . "/Includes/footer.php"; ?>
 

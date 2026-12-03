@@ -1,5 +1,6 @@
 <?php
 
+/* Creates or ressumes session */
 session_start();
 
 /* Connect with the database.php file */
@@ -64,10 +65,12 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
             
             session_regenerate_id(true);
 
+            /* Assign the user's attributes to the session */
             $_SESSION["user_id"] = $user["user_id"];
             $_SESSION["username"] = $user["username"];
             $_SESSION["role_id"] = $user["role_id"];
 
+            /* Redirect to the dashboard page */
             header("Location: dashboard.php");
             exit();
 
@@ -98,41 +101,45 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
 
     <?php include __DIR__ . "/Includes/header.php"; ?>
 
-    <div class="form-container">
-        <?php if($loginErr != ""): ?>
-            <p class="error">
-                <?php echo $loginErr; ?>
-            </p>
-        <?php endif; ?>
+    <main>
 
-        <form id="loginForm" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
-            <fieldset>
-            <legend>Login</legend>
-                    
-                <div class="form-field">
+        <div class="form-container">
+            <?php if($loginErr != ""): ?>
+                <p class="error">
+                    <?php echo $loginErr; ?>
+                </p>
+            <?php endif; ?>
 
-                    <label for="email">Email:</label>
-                    <input type="text" id="email" name="email" value=
-                    "<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>">
+            <form id="loginForm" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
+                <fieldset>
+                <legend>Login</legend>
+                        
+                    <div class="form-field">
 
-                    <span class="error">* <?php echo $emailErr; ?> </span>
+                        <label for="email">Email:</label>
+                        <input type="text" id="email" name="email" value=
+                        "<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>">
 
-                </div>
+                        <span class="error">* <?php echo $emailErr; ?> </span>
 
-                <div class="form-field">
+                    </div>
 
-                    <label for="password">Password:</label>
-                    <input type="password" id="password" name="password">
+                    <div class="form-field">
 
-                    <span class="error">* <?php echo $passErr; ?> </span>
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password">
 
-                </div>
+                        <span class="error">* <?php echo $passErr; ?> </span>
 
-                <button type="submit">Login</button>
+                    </div>
 
-            </fieldset>
-        </form>
-    </div>
+                    <button type="submit">Login</button>
+
+                </fieldset>
+            </form>
+        </div>
+    
+    </main>
 
     <?php include __DIR__ . "/Includes/footer.php"; ?>
 
