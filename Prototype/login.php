@@ -70,9 +70,14 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
             $_SESSION["username"] = $user["username"];
             $_SESSION["role_id"] = $user["role_id"];
 
-            /* Redirect to the dashboard page */
-            header("Location: dashboard.php");
-            exit();
+            /* Redirect to the corresponding index page */
+            if($_SESSION["role_id"] == 1):
+                header("Location: Member/index.php");
+                exit();
+            elseif ($_SESSION["role_id"] == 2):
+                header("Location: Librarian/index.php");
+                exit();
+            endif;
 
         } else {
             $loginErr = "Incorrect email or password!";
@@ -99,47 +104,48 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
 </head>
 <body>
 
-    <?php include __DIR__ . "/Includes/header.php"; ?>
+    <?php
 
-    <main>
+    $basePath = "";
+    include __DIR__ . "/Includes/header.php";
 
-        <div class="form-container">
-            <?php if($loginErr != ""): ?>
-                <p class="error">
-                    <?php echo $loginErr; ?>
-                </p>
-            <?php endif; ?>
+    ?>
 
-            <form id="loginForm" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
-                <fieldset>
-                <legend>Login</legend>
-                        
-                    <div class="form-field">
+    <div class="form-container">
+        <?php if($loginErr != ""): ?>
+            <p class="error">
+                <?php echo $loginErr; ?>
+            </p>
+        <?php endif; ?>
 
-                        <label for="email">Email:</label>
-                        <input type="text" id="email" name="email" value=
-                        "<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>">
+        <form id="loginForm" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
+            <fieldset>
+            <legend>Login</legend>
+                    
+                <div class="form-field">
 
-                        <span class="error">* <?php echo $emailErr; ?> </span>
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email" value=
+                    "<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>">
 
-                    </div>
+                    <span class="error">* <?php echo $emailErr; ?> </span>
 
-                    <div class="form-field">
+                </div>
 
-                        <label for="password">Password:</label>
-                        <input type="password" id="password" name="password">
+                <div class="form-field">
 
-                        <span class="error">* <?php echo $passErr; ?> </span>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password">
 
-                    </div>
+                    <span class="error">* <?php echo $passErr; ?> </span>
 
-                    <button type="submit">Login</button>
+                </div>
 
-                </fieldset>
-            </form>
-        </div>
-    
-    </main>
+                <button type="submit">Login</button>
+
+            </fieldset>
+        </form>
+    </div>
 
     <?php include __DIR__ . "/Includes/footer.php"; ?>
 

@@ -9,7 +9,12 @@
 </head>
 <body>
 
-    <?php include __DIR__ . "/Includes/header.php"; ?>
+    <?php
+
+    $basePath = "";
+    include __DIR__ . "/Includes/header.php";
+
+    ?>
 
     <main>
 

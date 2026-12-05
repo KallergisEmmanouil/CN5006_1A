@@ -83,6 +83,10 @@ nav {
 }
 
 /* MAIN */
+main {
+  flex: 1;
+}
+
 main section {
   margin-bottom: 40px;
 }
