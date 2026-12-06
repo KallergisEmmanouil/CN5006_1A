@@ -6,6 +6,9 @@
     <title>Bookworm Library</title>
     <link rel="icon" type="image/png" href="Images/BookwormLibrary.png">
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 
@@ -69,9 +72,17 @@
             </div>
         </section>
 
+        <section class="location">
+            <h2>Find Us</h2>
+            <div id="map"></div>
+        </section>
+
     </main>
 
     <?php include __DIR__ . "/Includes/footer.php"; ?>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="JS/map.js"></script>
     
 </body>
 </html>

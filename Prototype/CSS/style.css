@@ -130,6 +130,11 @@ main .h2-right {
   margin-right: 25px;
 }
 
+main .location h2 {
+  text-align: left;
+  margin-left: 80px;
+}
+
 .text-container {
   flex: 3;
   min-width: 0;
@@ -145,6 +150,15 @@ main .h2-right {
 main p {
   font-style: italic;
   font-size: 24px;
+}
+
+/* MAP */
+#map {
+  height: 400px;
+  width: 90%;
+  margin: 20px auto;
+  border-radius: 10px;
+  z-index: 1;
 }
 
 /* FOOTER */
@@ -263,6 +277,11 @@ footer {
     width: 100%;
     flex: none;
     margin: 0;
+  }
+
+  main .location h2 {
+    text-align: left;
+    margin-left: 25px;
   }
 
   .input-error {
