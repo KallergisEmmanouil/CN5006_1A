@@ -20,11 +20,11 @@ $registrationSuccess = $registrationError = "";
 /* PHP Validation */
 if($_SERVER["REQUEST_METHOD"] == "POST") {
 
+    $username = test_input($_POST["username"]);
+
     if(empty($_POST["username"])) {
         $usernameErr = "Username is required!";
     } else {
-
-        $username = test_input($_POST["username"]);
 
         if(!preg_match("/^[a-zA-Zα-ωΑ-Ωά-ώΆ-Ώ'\s-]*$/u", $username)) {
             $usernameErr = "Only Latin/Greek letters, spaces, hyphens and apostrophes are allowed!";

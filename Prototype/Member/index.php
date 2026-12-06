@@ -1,6 +1,6 @@
 <?php
 
-/* The required role id for the Member page is 1 (Member) */
+/* The required role id for the Member page is 1 */
 $required_role_id = 1;
 
 /* Connect with the authentication.php file */
@@ -22,7 +22,7 @@ require_once __DIR__ . "/../Includes/authentication.php";
     <?php
 
     $basePath = "../";
-    include __DIR__ . "/../Includes/header.php";
+    include __DIR__ . "/../Includes/headerMember.php";
 
     ?>
 
@@ -40,8 +40,6 @@ require_once __DIR__ . "/../Includes/authentication.php";
         }
 
         ?>
-
-        <a href="../logout.php">Log Out</a>
 
     </main>
 

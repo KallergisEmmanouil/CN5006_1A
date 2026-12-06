@@ -7,7 +7,7 @@ session_start();
 if(!isset($_SESSION["user_id"])) {
 
     /* If there isn't, redirects to the login page */
-    header("Location: login.php");
+    header("Location: ../login.php");
     exit();
 
 }
