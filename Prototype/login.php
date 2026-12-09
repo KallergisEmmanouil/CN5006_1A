@@ -63,6 +63,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST" &&
         /* If the user exists and their password matches the submitted password, login succeeds */
         if(password_verify($password, $user["password"])) {
             
+            /* Replaces old session id with a new one to prevent Session Fixation attacks */
             session_regenerate_id(true);
 
             /* Assign the user's attributes to the session */
